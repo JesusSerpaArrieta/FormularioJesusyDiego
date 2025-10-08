@@ -34,4 +34,42 @@
     }
     button {
         width: 100%;
-        padding: 10p
+        padding: 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    </style>
+</head>
+<body>
+    <h2>Ingreso a la Aplicación</h2>
+    <form id="loginForm" action="#" method="post">
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario" required>
+        
+        <label for="clave">Contraseña:</label>
+        <input type="password" id="clave" name="clave" required>
+        
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const usuario = document.getElementById("usuario").value.trim();
+        const clave = document.getElementById("clave").value.trim();
+
+        if (usuario === "" || clave === "") {
+            alert("Por favor, completa todos los campos.");
+        } else {
+            alert("Bienvenido, " + usuario + " 👋");
+        }
+    });
+    </script>
+</body>
+</html>
